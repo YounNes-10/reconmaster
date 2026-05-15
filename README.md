@@ -1,79 +1,19 @@
-# 🔍 ReconMaster v1.0
+# 🔍 ReconMaster — Cybersecurity Learning Toolkit
 
-> **A comprehensive reconnaissance & information gathering tool for penetration testers.**
+> **A complete cybersecurity learning path with hands-on Python tools — by YNS**
 
 ![Python](https://img.shields.io/badge/Python-3.6%2B-blue?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Platform](https://img.shields.io/badge/Platform-Kali%20Linux-557C94?logo=kalilinux&logoColor=white)
+![Lessons](https://img.shields.io/badge/Lessons-3-orange)
 
 ---
 
-## ⚡ Features
+## 📚 What Is This?
 
-| Module | Description | Type |
-|--------|-------------|------|
-| 🔎 **WHOIS Lookup** | Domain registration info (registrar, dates, name servers) | Passive |
-| 🌐 **DNS Enumeration** | A, AAAA, PTR records + dig command suggestions | Passive |
-| 🗺️ **Subdomain Discovery** | Certificate Transparency via crt.sh | Passive |
-| 🛡️ **HTTP Headers Analysis** | Server info, technologies, security headers audit | Semi-Passive |
-| 📊 **Report Generation** | Automatic text report saved to file | — |
-
----
-
-## 🚀 Installation
-
-### Quick Install (Kali Linux)
-
-```bash
-git clone https://github.com/YOUR_USERNAME/reconmaster.git
-cd reconmaster
-pip3 install .
-```
-
-### Manual Install
-
-```bash
-git clone https://github.com/YOUR_USERNAME/reconmaster.git
-cd reconmaster
-chmod +x recon_tool.py
-sudo cp recon_tool.py /usr/local/bin/reconmaster
-```
-
----
-
-## 📖 Usage
-
-```bash
-# Using the installed command
-reconmaster example.com
-
-# Or run directly
-python3 recon_tool.py example.com
-
-# Interactive mode (will prompt for domain)
-python3 recon_tool.py
-```
-
-### Example Output
-
-```
-╔══════════════════════════════════════════╗
-║         🔍 ReconMaster v1.0             ║
-║    أداة جمع المعلومات الشاملة           ║
-║    Lesson 1: Reconnaissance             ║
-╚══════════════════════════════════════════╝
-
-🎯 الهدف: example.com
-
-==================================================
-  📌 WHOIS Lookup
-==================================================
-
-  [+] Domain Name: EXAMPLE.COM
-  [+] Registrar: ICANN
-  [+] Creation Date: 1995-08-14
-  ...
-```
+A structured **cybersecurity learning path** covering the essential phases of penetration testing. Each lesson includes:
+- 📄 **Detailed notes** (in Darija 🇲🇦) with every command explained
+- 🔧 **Custom Python tool** that automates what you learned
 
 ---
 
@@ -81,75 +21,152 @@ python3 recon_tool.py
 
 ```
 reconmaster/
-├── recon_tool.py       # Main tool (all modules)
-├── setup.py            # Installation script
-├── requirements.txt    # Dependencies (stdlib only)
-├── README.md           # This file
-└── LICENSE             # MIT License
+│
+├── 📄 lesson_01_notes.md       # Reconnaissance — جمع المعلومات
+├── 🔧 recon_tool/              # WHOIS, DNS, Subdomains, Headers
+│
+├── 📄 lesson_02_notes.md       # Scanning & Enumeration — فحص الشبكة
+├── 🔧 network_scanner.py       # Port Scanner + Banner Grabbing
+│
+├── 📄 lesson_03_notes.md       # Vulnerability Analysis — تحليل الثغرات
+├── 🔧 vuln_scanner.py          # Vuln Scanner + NVD + SSL Check
+│
+├── README.md
+├── LICENSE
+├── requirements.txt
+└── setup.py
 ```
 
 ---
 
-## 🛡️ Modules Explained
+## ⚡ Lessons & Tools
 
-### 1. WHOIS Lookup
-Connects to WHOIS servers (port 43) to retrieve domain registration data:
-- Registrar information
-- Creation / Expiration dates
-- Name servers
-- DNSSEC status
+### 📗 Lesson 1: Reconnaissance (Passive Recon)
 
-### 2. DNS Enumeration
-Uses Python's `socket` module to resolve:
-- **A Record** — IPv4 address
-- **AAAA Record** — IPv6 address
-- **PTR Record** — Reverse DNS
+**Notes:** [`lesson_01_notes.md`](lesson_01_notes.md)
+**Tool:** [`recon_tool/`](recon_tool/)
 
-Also suggests `dig` commands for MX, NS, TXT, SOA, and Zone Transfer.
+| Module | Description |
+|--------|-------------|
+| 🔎 WHOIS Lookup | Domain registration info via TCP port 43 |
+| 🌐 DNS Enumeration | A, AAAA, PTR records |
+| 🗺️ Subdomain Discovery | Certificate Transparency via crt.sh |
+| 🛡️ HTTP Headers | Server info + Security headers audit |
+| 📊 Report Generation | Automatic text report |
 
-### 3. Subdomain Discovery
-Queries **crt.sh** (Certificate Transparency logs) to discover subdomains passively.
-- No direct contact with the target
-- Resolves found subdomains to IPs
-- Filters out wildcards
+```bash
+python recon_tool.py example.com
+```
 
-### 4. HTTP Headers Analysis
-Sends HTTP/HTTPS requests and analyzes response headers:
-- **Server** — Web server identification
-- **X-Powered-By** — Technology detection
-- **Security Headers Audit** — Checks for X-Frame-Options, HSTS, CSP, etc.
+---
+
+### 📘 Lesson 2: Scanning & Enumeration
+
+**Notes:** [`lesson_02_notes.md`](lesson_02_notes.md)
+**Tool:** [`network_scanner.py`](network_scanner.py)
+
+| Module | Description |
+|--------|-------------|
+| 🔌 TCP Port Scanning | Multi-threaded connect scan |
+| 📡 Banner Grabbing | Service & version detection |
+| 💻 OS Detection | TTL-based OS fingerprinting |
+| ⚡ Multi-threaded | 100+ threads for fast scanning |
+| 📊 Reports | JSON + TXT output |
+
+```bash
+# Interactive mode
+python network_scanner.py
+
+# With arguments
+python network_scanner.py 192.168.1.1 --ports 1-1000 --threads 200
+```
+
+**Topics covered in notes:**
+- All Nmap scan types (SYN, TCP, UDP)
+- Service & version detection (`-sV`)
+- OS detection (`-O`)
+- NSE Scripts (vuln, http-enum, smb-vuln, etc.)
+- Firewall evasion techniques
+- Timing templates (`-T0` to `-T5`)
+- Output formats & professional compound commands
+
+---
+
+### 📕 Lesson 3: Vulnerability Analysis
+
+**Notes:** [`lesson_03_notes.md`](lesson_03_notes.md)
+**Tool:** [`vuln_scanner.py`](vuln_scanner.py)
+
+| Module | Description |
+|--------|-------------|
+| 🔍 Port Scan + Banners | Scan & grab service versions |
+| 🛡️ Known Vulns DB | Check banners against known CVEs |
+| 🌐 NVD API Search | Query NIST NVD for vulnerabilities |
+| 🔒 HTTP Security | Audit security headers |
+| 🔐 SSL/TLS Check | Protocol version & cipher analysis |
+| 📊 Risk Assessment | CVSS-based severity scoring |
+
+```bash
+# Interactive mode
+python vuln_scanner.py
+
+# With arguments
+python vuln_scanner.py target.com --ports 1-1000
+```
+
+**Topics covered in notes:**
+- CVE system & how to search for vulnerabilities
+- CVSS scoring (0-10 severity scale)
+- Exploit Database & SearchSploit
+- Nikto web scanner
+- WPScan (WordPress security)
+- SSL/TLS vulnerabilities (Heartbleed, POODLE, etc.)
+- Complete vulnerability assessment methodology
+
+---
+
+## 🚀 Quick Start
+
+```bash
+# Clone the repo
+git clone https://github.com/YounNes-10/reconmaster.git
+cd reconmaster
+
+# Run any tool
+python recon_tool/recon_tool.py example.com
+python network_scanner.py 192.168.1.1
+python vuln_scanner.py target.com
+```
+
+> **Requirements:** Python 3.6+ (all tools use stdlib only — no pip install needed!)
 
 ---
 
 ## ⚠️ Legal Disclaimer
 
-> **This tool is intended for authorized security testing and educational purposes ONLY.**
+> **These tools are for authorized security testing and educational purposes ONLY.**
 >
-> Always obtain proper written authorization before performing reconnaissance on any target.
-> Unauthorized use of this tool against systems you do not own or have permission to test is **illegal**.
->
-> The author is not responsible for any misuse or damage caused by this tool.
+> Always obtain proper written authorization before testing any target.
+> Unauthorized use is **illegal**. The author is not responsible for any misuse.
 
 ---
 
 ## 🗺️ Roadmap
 
-- [ ] Add Nmap integration (Active Recon)
-- [ ] Add Google Dorking module
-- [ ] Add Shodan API integration
-- [ ] HTML report generation
-- [ ] Multi-threaded subdomain resolution
-- [ ] Add port scanning module
+- [x] Lesson 1: Reconnaissance
+- [x] Lesson 2: Scanning & Enumeration
+- [x] Lesson 3: Vulnerability Analysis
+- [ ] Lesson 4: Exploitation (Metasploit, Shells)
+- [ ] Lesson 5: Post-Exploitation
+- [ ] Lesson 6: Reporting
 
 ---
 
 ## 👤 Author
 
-**YNS** — Pentesting Student  
-Built as part of the **Lesson 1: Reconnaissance** curriculum.
-
----
+**YNS** — Cybersecurity Student 🇲🇦
+Built as a hands-on learning path for penetration testing.
 
 ## 📄 License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+MIT License — see [LICENSE](LICENSE) for details.
